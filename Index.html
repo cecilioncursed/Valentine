@@ -1,0 +1,69 @@
+<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Question</title>
+<style>
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffe6e6;
+    text-align: center;
+  }
+  #container {
+    position: relative;
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+  }
+  #yesBtn {
+    background: #ff4d4d;
+    color: white;
+  }
+  #noBtn {
+    background: #cccccc;
+    position: absolute;
+    top: 50px;
+    left: 150px;
+  }
+</style>
+</head>
+<body>
+
+<div id="container">
+  <h1>Will you be my Valentine?</h1>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const container = document.getElementById("container");
+
+  noBtn.addEventListener("mouseover", () => {
+    const maxX = window.innerWidth - noBtn.clientWidth;
+    const maxY = window.innerHeight - noBtn.clientHeight;
+    const randX = Math.floor(Math.random() * maxX);
+    const randY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.left = randX + "px";
+    noBtn.style.top = randY + "px";
+  });
+
+  document.getElementById("yesBtn").addEventListener("click", () => {
+    alert("💖 Yay! I’m yours!");
+  });
+</script>
+
+</body>
+</html>
